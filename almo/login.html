@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almo Cloths Login</title>
+<style>
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  display: flex;
+  height: 100vh;
+  background: #f4f4f4;
+  justify-content: center;
+  align-items: center;
+}
+.container {
+  display: flex;
+  width: 900px;
+  height: 520px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+.art {
+  flex: 1;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.shapes {
+  position: relative;
+  width: 280px;
+  height: 250px;
+}
+.shape {
+  position: absolute;
+  border-radius: 20px;
+  transition: transform 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.orange { background: #ff7b00; width: 150px; height: 80px; bottom: 0; left: 20px; border-radius: 100px 100px 0 0; }
+.purple { background: #6b4eff; width: 70px; height: 130px; top: 30px; left: 90px; border-radius: 15px; }
+.black { background: #000; width: 70px; height: 100px; bottom: 30px; left: 140px; border-radius: 10px; }
+.yellow { background: #ffd700; width: 100px; height: 100px; bottom: 20px; right: 10px; border-radius: 50%; }
+.eye-container { display: flex; gap: 10px; }
+.eye { width: 14px; height: 14px; background: #fff; border-radius: 50%; overflow: hidden; position: relative; box-shadow: inset 0 0 3px rgba(0,0,0,0.3); transition: all 0.2s ease; }
+.pupil { width: 6px; height: 6px; background: #000; border-radius: 50%; position: absolute; top: 4px; left: 4px; transition: transform 0.2s ease; }
+.eye.blink { height: 4px; background: #000; border-radius: 20px; overflow: hidden; }
+.login {
+  flex: 1;
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.login h2 { font-size: 28px; margin-bottom: 10px; }
+.login p { color: #555; margin-bottom: 30px; }
+.input-group { margin-bottom: 20px; }
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.input-group input:focus { border-color: #000; }
+.login button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+.login button:hover { background: #333; }
+.bottom-text {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+.bottom-text a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="art">
+    <div class="shapes">
+      <div class="shape orange">
+        <div class="eye-container"><div class="eye"><div class="pupil"></div></div><div class="eye"><div class="pupil"></div></div></div>
+      </div>
+      <div class="shape purple">
+        <div class="eye-container"><div class="eye"><div class="pupil"></div></div><div class="eye"><div class="pupil"></div></div></div>
+      </div>
+      <div class="shape black">
+        <div class="eye-container"><div class="eye"><div class="pupil"></div></div><div class="eye"><div class="pupil"></div></div></div>
+      </div>
+      <div class="shape yellow">
+        <div class="eye-container"><div class="eye"><div class="pupil"></div></div><div class="eye"><div class="pupil"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login">
+    <h2>Almo Cloths</h2>
+    <p>Please enter your details</p>
+    <div class="input-group"><input type="text" id="name" placeholder="Name"></div>
+    <div class="input-group"><input type="password" id="password" placeholder="Password"></div>
+    <button id="loginBtn">Log In</button>
+    <div class="bottom-text">Don’t have an account? <a href="#">Sign up</a></div>
+  </div>
+</div>
+
+<script>
+const pupils = document.querySelectorAll('.pupil');
+const eyes = document.querySelectorAll('.eye');
+const passwordField = document.getElementById('password');
+
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 10;
+  const y = (e.clientY / window.innerHeight - 0.5) * 10;
+  pupils.forEach(p => p.style.transform = `translate(${x}px, ${y}px)`);
+});
+
+passwordField.addEventListener('focus', () => {
+  pupils.forEach(p => p.style.transform = 'translate(-15px, 0)');
+});
+passwordField.addEventListener('blur', () => {
+  pupils.forEach(p => p.style.transform = 'translate(0, 0)');
+});
+
+function blink() {
+  const index = Math.floor(Math.random() * eyes.length);
+  eyes[index].classList.add('blink');
+  eyes[index + 1]?.classList.add('blink');
+  setTimeout(() => {
+    eyes[index].classList.remove('blink');
+    eyes[index + 1]?.classList.remove('blink');
+  }, 200);
+}
+setInterval(blink, 2500 + Math.random() * 2000);
+
+// Redirect to main page
+document.getElementById('loginBtn').addEventListener('click', function() {
+  const name = document.getElementById('name').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  if (name === "" || password === "") {
+    alert("Please enter both name and password.");
+  } else {
+    window.location.href = "main.html";
+  }
+});
+</script>
+</body>
+</html>

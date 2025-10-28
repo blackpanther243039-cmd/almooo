@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almo Clothing Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">🛒 <span>ALMO</span></div>
+    <input type="text" id="searchInput" placeholder="Search for clothes...">
+    <div class="header-buttons">
+      <button id="favoritesBtn">❤️ Favorites</button>
+      <button id="cartBtn">🛍️ Cart (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="#mens">Men</a>
+    <a href="#womens">Women</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Welcome to <span>ALMO</span> Fashion</h1>
+    <p>Discover the trendiest styles for Men and Women</p>
+  </section>
+
+  <!-- MEN SECTION -->
+  <section id="mens" class="product-section">
+    <h2>Men’s Collection</h2>
+    <div class="product-grid" id="mens-list"></div>
+  </section>
+
+  <!-- WOMEN SECTION -->
+  <section id="womens" class="product-section">
+    <h2>Women’s Collection</h2>
+    <div class="product-grid" id="womens-list"></div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <footer id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Brand:</strong> ALMO</p>
+    <p><strong>Email:</strong> contact@almo.com</p>
+    <p><strong>Phone:</strong> +91 98765 43210</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
